@@ -95,7 +95,7 @@ impl BouncingBalls {
 }
 
 impl AppLogic for BouncingBalls {
-    fn update(&mut self, dt: f64, _input: &InputManager) {
+    fn update(&mut self, dt: f64, _ctxt: &topi::AppContext) {
         for i in 0..self.balls_position.len() {
             // Composante de la balle courante.
             let p = &mut self.balls_position[i];

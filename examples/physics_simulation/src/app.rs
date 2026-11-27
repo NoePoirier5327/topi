@@ -174,7 +174,9 @@ impl App {
 
 /// Interface générique vers topi.
 impl AppLogic for App {
-    fn update(&mut self, dt: f64, input: &topi::InputManager) {
+    fn update(&mut self, dt: f64, ctxt: &topi::AppContext) {
+        let input = &ctxt.input;
+
         // On base la position de la prochaine balle à tomber sur celle de la souris.
         let mouse_pos = Point2f::new(input.get_mouse_pos().get_x() as f64, input.get_mouse_pos().get_y() as f64);
         self.next_ball.pos = mouse_pos;

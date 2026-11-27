@@ -1,6 +1,6 @@
 //! Programme de test des fonctionnalitées implémentées dans topi.
 
-use topi::{App, AppLogic, RenderContext, InputManager};
+use topi::{App, AppLogic, RenderContext, AppContext};
 use topi::types::color::Color;
 
 fn main() {
@@ -14,7 +14,7 @@ fn main() {
 struct AppTest;
 
 impl AppLogic for AppTest {
-    fn update(&mut self, _dt: f64, _input: &InputManager) { }
+    fn update(&mut self, _dt: f64, _ctxt: &AppContext) { }
 
     fn display(&self, renderer: &mut RenderContext) {
         renderer.set_stroke_color(&Color::RGBA(150, 150, 255, 255));
