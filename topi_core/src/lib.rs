@@ -23,7 +23,7 @@ pub use input::{InputManager, keycode};
 /// Réprésente l'instance d'une application générée par topi.
 pub struct App {
     renderer: RenderContext,
-    input: InputManager,
+    ctxt: AppContext,
     _resource: Rc<ResourceManager>,
     event_pump: EventPump,
     game_object: Box<dyn AppLogic>,
@@ -67,7 +67,7 @@ impl App {
 
         Self {
             renderer: render::new_render_context(canvas, width, height, resource.clone()),
-            input: input::new_input_manager(),
+            ctxt: AppContext::new(),
             _resource: resource,
             event_pump: sdl_context.event_pump().expect("Failed to create sdl2 event pump."),
             game_object: Box::new(game_object),
@@ -86,9 +86,9 @@ impl App {
             let frame_start = std::time::Instant::now();
 
             let mut last_kb_input = '\0';
-            let mut mouse_pos = self.input.get_mouse_pos();
-            let mut mouse_left_click = self.input.is_left_mouse_button_held();
-            let mut mouse_right_click = self.input.is_right_mouse_button_held();
+            let mut mouse_pos = self.ctxt.input.get_mouse_pos();
+            let mut mouse_left_click = self.ctxt.input.is_left_mouse_button_held();
+            let mut mouse_right_click = self.ctxt.input.is_right_mouse_button_held();
             for event in self.event_pump.poll_iter() {
                 match event {
                     Event::Quit { .. } => break 'running,
@@ -127,7 +127,7 @@ impl App {
 
             // On met à jour les buffers d'entrées utilisateur.
             input::update_input_manager(
-                &mut self.input,
+                &mut self.ctxt.input,
                 last_kb_input,
                 mouse_pos,
                 mouse_left_click,
@@ -135,7 +135,7 @@ impl App {
             );
 
             // On lance le code utilisateur de mise à jour.
-            self.game_object.update(dt_seconds, &self.input);
+            self.game_object.update(dt_seconds, &self.ctxt);
 
             // On lance le code utilisateur d'affichage.
             self.game_object.display(&mut self.renderer);
@@ -157,12 +157,32 @@ pub trait AppLogic {
     ///
     /// # Argument
     /// * `dt` delta time courant à l'instance App sous-jacente.
-    /// * `input` gestionnaire d'entrées de la fenêtre de jeu courante.
-    fn update(&mut self, dt: f64, input: &InputManager);
+    /// * `ctxt` contexte d'exécution associé à l'instance de App sous-jacente.
+    fn update(&mut self, dt: f64, ctxt: &AppContext);
 
     /// Interface d'affichage du jeu courant.
     ///
     /// # Argument
     /// * `renderer` gestionnaire d'affichage de topi.
     fn display(&self, renderer: &mut RenderContext);
+}
+
+/// Contexte d'exécution attaché à une instance de App.
+/// Est accessible à l'utilisateur depuis l'interface update de AppLogic.
+/// Interface le gestionnaire des entrées mais aussi celui des contenus audio, des événements de
+/// fenêtre etc...
+// NOTE Le `RenderContext` est disjoint au `AppContext` pour des raisons de compartimentation du
+// code utilisateur produit.
+pub struct AppContext {
+    /// Gestionnaire des entrées attaché au contexte de l'application courante.
+    pub input: InputManager
+}
+
+impl AppContext {
+    /// Construit et renvoie un nouveau contexte d'exécution pour `App`.
+    fn new() -> Self {
+        Self {
+            input: input::new_input_manager()
+        }
+    }
 }
