@@ -14,7 +14,11 @@ fn main() {
 struct AppTest;
 
 impl AppLogic for AppTest {
-    fn update(&mut self, _dt: f64, _ctxt: &AppContext) { }
+    fn update(&mut self, _dt: f64, ctxt: &mut AppContext) {
+        if ctxt.input.is_key_pressed(topi::keycode::KEY_ESCAPE) {
+            ctxt.send_kill_signal();
+        }
+    }
 
     fn display(&self, renderer: &mut RenderContext) {
         renderer.set_stroke_color(&Color::RGBA(150, 150, 255, 255));

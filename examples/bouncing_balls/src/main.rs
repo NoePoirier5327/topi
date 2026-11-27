@@ -1,4 +1,4 @@
-use topi::{App, AppLogic, InputManager, RenderContext};
+use topi::{App, AppLogic, RenderContext};
 use topi::types::{vector::Vector2D, point::Point2f, color::Color};
 use topi::toolkit::rand;
 
@@ -95,7 +95,7 @@ impl BouncingBalls {
 }
 
 impl AppLogic for BouncingBalls {
-    fn update(&mut self, dt: f64, _ctxt: &topi::AppContext) {
+    fn update(&mut self, dt: f64, _ctxt: &mut topi::AppContext) {
         for i in 0..self.balls_position.len() {
             // Composante de la balle courante.
             let p = &mut self.balls_position[i];

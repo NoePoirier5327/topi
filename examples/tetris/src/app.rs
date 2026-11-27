@@ -20,7 +20,7 @@ impl App {
 
 /// Interface générique vers topi.
 impl topi::AppLogic for App {
-    fn update(&mut self, _dt: f64, ctxt: &topi::AppContext) {
+    fn update(&mut self, _dt: f64, ctxt: &mut topi::AppContext) {
         // Tant qu'on est pas en game over et qu'on n'est pas dans l'état initial de l'appli,
         // on continue de jouer.
         if !self.game.game_over() && !self.is_in_initial_state {
