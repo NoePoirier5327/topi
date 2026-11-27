@@ -83,6 +83,12 @@ impl App {
         let mut last_tick = std::time::Instant::now();
 
         'running: loop {
+            // On commence par vérifier si l'utilisateur a envoyé un signal de fin de tâche,
+            // si oui, alors on arrête la boucle de jeu.
+            if self.ctxt.kill_signal_sent() {
+                break 'running;
+            }
+
             let frame_start = std::time::Instant::now();
 
             let mut last_kb_input = '\0';
@@ -135,7 +141,7 @@ impl App {
             );
 
             // On lance le code utilisateur de mise à jour.
-            self.game_object.update(dt_seconds, &self.ctxt);
+            self.game_object.update(dt_seconds, &mut self.ctxt);
 
             // On lance le code utilisateur d'affichage.
             self.game_object.display(&mut self.renderer);
@@ -158,7 +164,7 @@ pub trait AppLogic {
     /// # Argument
     /// * `dt` delta time courant à l'instance App sous-jacente.
     /// * `ctxt` contexte d'exécution associé à l'instance de App sous-jacente.
-    fn update(&mut self, dt: f64, ctxt: &AppContext);
+    fn update(&mut self, dt: f64, ctxt: &mut AppContext);
 
     /// Interface d'affichage du jeu courant.
     ///
@@ -175,14 +181,30 @@ pub trait AppLogic {
 // code utilisateur produit.
 pub struct AppContext {
     /// Gestionnaire des entrées attaché au contexte de l'application courante.
-    pub input: InputManager
+    pub input: InputManager,
+
+    /// Drapeau de fermeture de l'instance de `App` sous-jacente.
+    kill_signal: bool,
 }
 
 impl AppContext {
     /// Construit et renvoie un nouveau contexte d'exécution pour `App`.
     fn new() -> Self {
         Self {
-            input: input::new_input_manager()
+            input: input::new_input_manager(),
+            kill_signal: false
         }
+    }
+
+    /// Envoie un signal de fin de tâche à l'App sous-jacente au contexte qu'on manipule.
+    #[inline]
+    pub fn send_kill_signal(&mut self) {
+        self.kill_signal = true;
+    }
+
+    /// Vérifie si le signal de fin de tâche pour l'application à été envoyé.
+    #[inline]
+    fn kill_signal_sent(&self) -> bool {
+        self.kill_signal
     }
 }
