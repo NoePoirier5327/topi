@@ -1,10 +1,22 @@
 --- @meta
 
 --- @class Color manipule une couleur au format RGBA dans le moteur topi.
+---
 --- @field r integer quantitée de rouge dans la couleur total, 0 <= r <= 255.
 --- @field g integer quantitée de vert dans la couleur total, 0 <= g <= 255.
 --- @field b integer quantitée de bleu dans la couleur total, 0 <= b <= 255.
 --- @field a integer taux de transparence de la couleur total, 0 <= a <= 255.
+---
+--- @field WHITE Color couleur blanche préfabriquée (255, 255, 255, 255).
+--- @field BLACK Color couleur noir préfabriquée (0, 0, 0, 255).
+--- @field RED Color couleur rouge préfabriquée (255, 0, 0, 255).
+--- @field GREEN Color couleur verte préfabriquée (0, 255, 0, 255).
+--- @field BLUE Color couleur bleue préfabriquée (0, 0, 255, 255).
+--- @field ORANGE Color couleur orange préfabriquée ().
+--- @field YELLOW Color couleur jaune préfabriquée ().
+--- @field CYAN Color couleur cyan préfabriquée ().
+--- @field PINK Color couleur rose préfabriquée ().
+--- @field TRANSPARENT Color couleur transparente (0, 0, 0, 0).
 local Color = {}
 Color.__index = Color
 

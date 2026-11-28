@@ -1,7 +1,17 @@
 use mlua::prelude::*;
-use topi_core::types::color::Color;
+use topi_core::types::color::*;
 
-// TODO Ajouter le support des couleurs par défaut.
+// Couleurs préfabriquées.
+pub const LUA_WHITE: LuaColor = LuaColor(WHITE);
+pub const LUA_BLACK: LuaColor = LuaColor(BLACK);
+pub const LUA_RED: LuaColor = LuaColor(RED);
+pub const LUA_GREEN: LuaColor = LuaColor(GREEN);
+pub const LUA_BLUE: LuaColor = LuaColor(BLUE);
+pub const LUA_ORANGE: LuaColor = LuaColor(ORANGE);
+pub const LUA_YELLOW: LuaColor = LuaColor(YELLOW);
+pub const LUA_CYAN: LuaColor = LuaColor(CYAN);
+pub const LUA_PINK: LuaColor = LuaColor(PINK);
+pub const LUA_TRANSPARENT: LuaColor = LuaColor(TRANSPARENT);
 
 /// Wrapper pour les couleurs de topi vers lua.
 pub struct LuaColor(Color);

@@ -29,7 +29,7 @@ function App:display(renderer)
   renderer:setDrawColor(topi.types.Color.new(200, 200, 200))
   renderer:drawLine(80, 6, 200, 70, 20)
 
-  renderer:setDrawColor(topi.types.Color.new(255, 255, 255))
+  renderer:setDrawColor(topi.types.Color.WHITE)
   renderer:setFont("./JetBrainsMonoNerdFont-Bold.ttf", 30)
   renderer:drawText("Hello world!", 10, 200)
 
