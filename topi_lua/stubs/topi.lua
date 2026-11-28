@@ -126,6 +126,18 @@ function RenderContext:disableFilling() end
 function RenderContext:setFont(fontPath, fontSize) end
 
 
+--- @class InputContext interface de manipulation des entrées sur la fenêtre de jeu (entrées claviers, souris, mannette etc...).
+local InputContext = {}
+InputContext.__index = InputContext
+
+
+--- @class AppContext contexte d'exécution derrière une instance de `App`, permet notemment de manipuler les entrées claviers.
+--- @field input InputContext contexte de manipulation des entrées sur la fenêtre de jeu (clavier, souris, mannette etc...).
+local AppContext = {}
+AppContext.__index = AppContext
+AppContext.input = InputContext
+
+
 --- @class Topi Interface d'accès des modules de topi.
 --- @field App App Interface vers la manipulation d'applications graphique sur topi.
 --- @field types types Interface vers la manipulation des types préfabriqués pour l'utilisateur dans topi.

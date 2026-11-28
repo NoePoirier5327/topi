@@ -8,7 +8,10 @@ function App.new()
   return self
 end
 
-function App:update(dt, input)
+--- Interface de mise à jour de la logique de jeu.
+--- @param dt number delta time capé au framerate de la fenêtre courante.
+--- @param ctxt AppContext contexte d'exécution de la fenêtre courante.
+function App:update(dt, ctxt)
 end
 
 --- Interface d'affichage appelées par topi.

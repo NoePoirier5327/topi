@@ -2,11 +2,11 @@ mod input;
 mod render;
 mod types;
 
-use input::LuaInputManager;
+use input::LuaInputContext;
 use render::LuaRenderContext;
 
 use mlua::prelude::*;
-use topi_core::{App, AppLogic, InputManager, RenderContext};
+use topi_core::{App, AppContext, AppLogic, RenderContext};
 
 /// Point d'entré vers le module lua.
 #[mlua::lua_module]
@@ -92,10 +92,10 @@ impl LuaAppLogic {
 
 /// Interface générique vers la logique topi.
 impl AppLogic for LuaAppLogic {
-    fn update(&mut self, dt: f64, input: &InputManager) {
+    fn update(&mut self, dt: f64, ctxt: &mut AppContext) {
         // Exécution de la fonction lua.
         let result = self.lua.scope(|scope| {
-            let input_wrapper = scope.create_userdata(LuaInputManager::new(input))?;
+            let input_wrapper = scope.create_userdata(LuaAppContext(ctxt))?;
             self.update_func.call::<()>((self.table.clone(), dt, input_wrapper))
         });
 
@@ -116,5 +116,14 @@ impl AppLogic for LuaAppLogic {
         if let Err(e) = result {
             eprintln!("Lua render wrapper got an error : {e}");
         }
+    }
+}
+
+/// Interface vers le contexte d'exécution d'une `App`.
+struct LuaAppContext<'a>(&'a mut AppContext);
+
+impl<'a> LuaUserData for LuaAppContext<'a> {
+    fn add_fields<F: LuaUserDataFields<Self>>(fields: &mut F) {
+        fields.add_field_method_get("input", |_, this| Ok(LuaInputContext::new(this.0.input.clone())));
     }
 }
