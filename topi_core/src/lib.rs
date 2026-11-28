@@ -5,6 +5,7 @@
 extern crate sdl2;
 use sdl2::{EventPump, event::Event, mouse::MouseButton};
 use std::rc::Rc;
+use std::cell::RefCell;
 
 // Modules de la librairie.
 mod render;
@@ -15,10 +16,11 @@ pub mod types;
 
 // Dépendances internes.
 use resource::ResourceManager;
+use input::InputManager;
 
 // Exports externes.
 pub use render::RenderContext;
-pub use input::{InputManager, keycode};
+pub use input::{InputContext, keycode};
 
 /// Réprésente l'instance d'une application générée par topi.
 pub struct App {
@@ -98,9 +100,9 @@ impl App {
             let frame_start = std::time::Instant::now();
 
             let mut last_kb_input = '\0';
-            let mut mouse_pos = self.ctxt.input.get_mouse_pos();
-            let mut mouse_left_click = self.ctxt.input.is_left_mouse_button_held();
-            let mut mouse_right_click = self.ctxt.input.is_right_mouse_button_held();
+            let mut mouse_pos = self.ctxt.input.borrow().get_mouse_pos();
+            let mut mouse_left_click = self.ctxt.input.borrow().is_left_mouse_button_held();
+            let mut mouse_right_click = self.ctxt.input.borrow().is_right_mouse_button_held();
             for event in self.event_pump.poll_iter() {
                 match event {
                     Event::Quit { .. } => break 'running,
@@ -139,7 +141,7 @@ impl App {
 
             // On met à jour les buffers d'entrées utilisateur.
             input::update_input_manager(
-                &mut self.ctxt.input,
+                &mut self.ctxt.input.borrow_mut(),
                 last_kb_input,
                 mouse_pos,
                 mouse_left_click,
@@ -187,7 +189,7 @@ pub trait AppLogic {
 // code utilisateur produit.
 pub struct AppContext {
     /// Gestionnaire des entrées attaché au contexte de l'application courante.
-    pub input: InputManager,
+    pub input: InputContext,
 
     /// Drapeau de fermeture de l'instance de `App` sous-jacente.
     kill_signal: bool,
@@ -200,7 +202,7 @@ impl AppContext {
     /// Construit et renvoie un nouveau contexte d'exécution pour `App`.
     fn new() -> Self {
         Self {
-            input: input::new_input_manager(),
+            input: Rc::new(RefCell::new(input::new_input_manager())),
             kill_signal: false,
             framerate_limit: 60f64
         }

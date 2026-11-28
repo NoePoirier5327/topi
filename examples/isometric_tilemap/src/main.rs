@@ -50,7 +50,7 @@ impl App {
 
 impl topi::AppLogic for App {
     fn update(&mut self, dt: f64, ctxt: &mut topi::AppContext) {
-        let input = &ctxt.input;
+        let input = ctxt.input.borrow();
 
         if input.is_key_held(topi::keycode::KEY_Z) || input.is_key_held(topi::keycode::KEY_UP) {
             self.camera_y += (self.camera_speed * dt) as i32;

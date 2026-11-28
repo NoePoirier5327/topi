@@ -21,6 +21,8 @@ impl App {
 /// Interface générique vers topi.
 impl topi::AppLogic for App {
     fn update(&mut self, _dt: f64, ctxt: &mut topi::AppContext) {
+        let input = ctxt.input.borrow();
+
         // Tant qu'on est pas en game over et qu'on n'est pas dans l'état initial de l'appli,
         // on continue de jouer.
         if !self.game.game_over() && !self.is_in_initial_state {
@@ -29,7 +31,7 @@ impl topi::AppLogic for App {
         }
 
         // Sinon si on est en game over et qu'on appuie sur espace, on relance le jeu.
-        else if self.game.game_over() && ctxt.input.is_key_pressed(topi::keycode::KEY_SPACE) {
+        else if self.game.game_over() && input.is_key_pressed(topi::keycode::KEY_SPACE) {
             self.game = Game::new();
             self.is_in_initial_state = true;
         }
@@ -37,7 +39,7 @@ impl topi::AppLogic for App {
         // Sinon, on est dans l'état initial et on attend une pression quelconque du clavier pour
         // jouer.
         else {
-            if ctxt.input.is_any_key_pressed() {
+            if input.is_any_key_pressed() {
                 self.is_in_initial_state = false;
             }
         }

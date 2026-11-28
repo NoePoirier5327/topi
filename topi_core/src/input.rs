@@ -5,6 +5,8 @@ pub mod keycode;
 
 use sdl2::sys::{SDL_GetKeyboardState, SDL_GetScancodeFromKey, SDL_PumpEvents, SDL_Scancode::SDL_NUM_SCANCODES};
 use crate::types::point::Point2i;
+use std::rc::Rc;
+use std::cell::RefCell;
 
 /// Wrapper de construction d'un nouveau gestionnaire d'entrées pour une instance de topi::App.
 pub fn new_input_manager() -> InputManager {
@@ -26,6 +28,9 @@ pub fn update_input_manager(
         mouse_right_click_state
     );
 }
+
+/// Contexte de gestion des entrées utilisateurs.
+pub type InputContext = Rc<RefCell<InputManager>>;
 
 /// Gestionnaire d'entrées du moteur topi.
 pub struct InputManager {

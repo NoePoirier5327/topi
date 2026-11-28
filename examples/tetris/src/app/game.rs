@@ -54,7 +54,9 @@ impl Game {
     }
 
     /// Interface sur les entrées du jeu, gère les déplacements du joueur en situation de jeu.
-    pub fn handle_inputs(&mut self, input: &topi::InputManager) {
+    pub fn handle_inputs(&mut self, input: &topi::InputContext) {
+        let input = input.borrow();
+
         if input.is_key_pressed(topi::keycode::KEY_UP) && Self::tetromino_can_rotate(&self.tetromino, &self.map) {
             self.tetromino.rotate();
         }

@@ -15,7 +15,7 @@ struct AppTest;
 
 impl AppLogic for AppTest {
     fn update(&mut self, _dt: f64, ctxt: &mut AppContext) {
-        if ctxt.input.is_key_pressed(topi::keycode::KEY_ESCAPE) {
+        if ctxt.input.borrow().is_key_pressed(topi::keycode::KEY_ESCAPE) {
             ctxt.send_kill_signal();
         }
     }
