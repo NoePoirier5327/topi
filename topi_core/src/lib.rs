@@ -16,7 +16,6 @@ pub mod types;
 
 // Dépendances internes.
 use resource::ResourceManager;
-use input::InputManager;
 
 // Exports externes.
 pub use render::RenderContext;
