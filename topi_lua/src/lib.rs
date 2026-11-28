@@ -18,6 +18,7 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
     let app_export = lua.create_table()?;
     let types_export = lua.create_table()?;
     let color_export = lua.create_table()?;
+    let rect_export = lua.create_table()?;
 
     app_export.set(
         "new",
@@ -35,8 +36,16 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
         })?
     )?;
 
+    rect_export.set(
+        "new",
+        lua.create_function(|_, (x, y, w, h): (i32, i32, u32, u32)| {
+            Ok(types::rect::LuaRect::new(x, y, w, h))
+        })?
+    )?;
+
     // Accès dans l'export global.
     types_export.set("Color", color_export)?;
+    types_export.set("Rect", rect_export)?;
 
     exports.set("App", app_export)?;
     exports.set("types", types_export)?;

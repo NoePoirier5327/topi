@@ -1,7 +1,7 @@
 use mlua::prelude::*;
 use topi_core::RenderContext;
 
-use crate::types::color::LuaColor;
+use crate::types::{color::LuaColor, rect::LuaRect};
 
 /// Wrapper lua pour le RenderContext de topi.
 pub struct LuaRenderContext<'a>(&'a mut RenderContext);
@@ -46,7 +46,11 @@ impl<'a> LuaUserData for LuaRenderContext<'a> {
             Ok(())
         });
 
-        // TODO Ajouter support pour draw_image_part
+        methods.add_method_mut("drawImagePart", |_, this, (path, x, y, scale, target_img): (String, i32, i32, f64, LuaAnyUserData)| {
+            let rect = target_img.borrow::<LuaRect>()?;
+            this.0.draw_image_part(&path, x, y, scale, &rect.as_topi_format());
+            Ok(())
+        });
 
         methods.add_method_mut("setDrawColor", |_, this, color: LuaAnyUserData| {
             let color = color.borrow::<LuaColor>()?;

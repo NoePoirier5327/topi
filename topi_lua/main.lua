@@ -35,6 +35,12 @@ function App:display(renderer)
 
   renderer:drawImage("./tileset.png", 300, 5)
   renderer:drawScaledImage("./tileset.png", 300, 50, 2.0)
+
+  renderer:drawImagePart(
+    "./tileset.png",
+    300, 150, 3.0,
+    topi.types.Rect.new(64, 0, 32, 32)
+  )
 end
 
 local app = App.new()

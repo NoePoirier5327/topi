@@ -16,15 +16,36 @@ Color.__index = Color
 --- @param b integer quantitée de bleu dans la nouvelle couleur.
 --- @param a? integer taux de la nouvelle couleur, si omis, vaut 255.
 ---
---- @return Color Instance vers notre nouvelle couleur.
+--- @return Color Instance vers la nouvelle couleur.
 function Color.new(r, g, b, a) end
 
 
+--- @class Rect Manipule des rectangles entiers dans topi.
+--- @field x integer position du bord gauche du rectangle.
+--- @field y integer position du bord haut du rectangle.
+--- @field w integer largeur du rectangle courant, w >= 0.
+--- @field h integer hauteur du rectangle courant, h >= 0.
+local Rect = {}
+Rect.__index = Rect
+
+--- Construit un nouveau rectangle avec les spécificitées en paramètre.
+---
+--- @param x integer position du bord gauche du nouveau rectangle.
+--- @param y integer position du bord haut du nouveau rectangle.
+--- @param w integer largeur du nouveau rectangle, w >= 0.
+--- @param h integer hauteur du nouveau rectangle, h >= 0.
+---
+--- @return Rect Instance vers le nouveau rectangle.
+function Rect.new(x, y, w, h) end
+
+
 --- @class types Interface d'accès aux types préfabriqués dans topi.
---- @field Color Color interface vers la gestion des couleurs affichables dans topi.
+--- @field Color Color Interface vers la gestion des couleurs affichables dans topi.
+--- @field Rect Rect Interface vers la gestion des rectangle dans topi.
 local types = {}
 types.__index = types
 types.Color = Color
+types.Rect = Rect
 
 
 --- @class App interface vers l'application graphique de topi.
@@ -100,6 +121,16 @@ function RenderContext:drawImage(path, x, y) end
 --- @param y integer position du bord haut de l'image à afficher.
 --- @param scale number échelle de rendue à appliquer à l'image en paramètre, scale >= 0.
 function RenderContext:drawScaledImage(path, x, y, scale) end
+
+--- Affiche une portion d'une image sur la fenêtre de jeu avec possibilitée de changer son échelle de rendue.
+--- Si l'image n'est pas accessible via `path`, la fonction lève une erreur.
+---
+--- @param path string chemin vers l'image à manipuler.
+--- @param x integer position du bord gauche de l'image à afficher.
+--- @param y integer position du bord haut de l'image à afficher.
+--- @param scale number échelle de rendue à appliquer à l'image en paramètre, scale >= 0.
+--- @param target Rect rectangle ciblant la portion de l'image à afficher.
+function RenderContext:drawImagePart(path, x, y, scale, target) end
 
 --- Modifie la couleur d'affichage principale.
 --- @param color Color nouvelle couleur attribuée au renderer courant.
