@@ -74,12 +74,14 @@ impl App {
         }
     }
 
+    /// Modifie la limite de framerate d'application courante, par défaut, elle est à 60.
+    #[inline]
+    pub fn set_framerate_limit(&mut self, framerate_limit: f64) {
+        self.ctxt.framerate_limit = framerate_limit;
+    }
+
     /// Lance la boucle de jeu.
     pub fn run(&mut self) {
-        // Calcul du delta time.
-        let target_fps = 60f64;
-        let max_dt = 1f64 / target_fps;
-        let target_frame_time = std::time::Duration::from_secs_f64(max_dt);
         let mut last_tick = std::time::Instant::now();
 
         'running: loop {
@@ -88,6 +90,10 @@ impl App {
             if self.ctxt.kill_signal_sent() {
                 break 'running;
             }
+
+            // Calcul du delta time.
+            let max_dt = 1f64 / self.ctxt.framerate_limit;
+            let target_frame_time = std::time::Duration::from_secs_f64(max_dt);
 
             let frame_start = std::time::Instant::now();
 
@@ -185,6 +191,9 @@ pub struct AppContext {
 
     /// Drapeau de fermeture de l'instance de `App` sous-jacente.
     kill_signal: bool,
+
+    /// taux de rafraichissement d'image cible de l'application.
+    framerate_limit: f64
 }
 
 impl AppContext {
@@ -192,7 +201,8 @@ impl AppContext {
     fn new() -> Self {
         Self {
             input: input::new_input_manager(),
-            kill_signal: false
+            kill_signal: false,
+            framerate_limit: 60f64
         }
     }
 
@@ -200,6 +210,13 @@ impl AppContext {
     #[inline]
     pub fn send_kill_signal(&mut self) {
         self.kill_signal = true;
+    }
+
+    /// Modifie la limite de framerate d'application courante, par défaut, elle est à 60.
+    #[inline]
+    pub fn set_framerate_limit(&mut self, framerate_limit: f64) {
+        assert!(framerate_limit.is_finite() && framerate_limit > 0f64, "The framerate limit should be strictly positive and finite.");
+        self.framerate_limit = framerate_limit;
     }
 
     /// Vérifie si le signal de fin de tâche pour l'application à été envoyé.
