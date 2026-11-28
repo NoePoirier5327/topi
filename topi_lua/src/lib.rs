@@ -123,6 +123,11 @@ impl<'a> LuaUserData for LuaAppContext<'a> {
             this.0.set_framerate_limit(framerate);
             Ok(())
         });
+
+        methods.add_method_mut("sendKillSignal", |_, this, _: ()| {
+            this.0.send_kill_signal();
+            Ok(())
+        });
     }
 
     fn add_fields<F: LuaUserDataFields<Self>>(fields: &mut F) {

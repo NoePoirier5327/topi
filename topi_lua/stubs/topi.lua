@@ -188,6 +188,9 @@ AppContext.input = InputContext
 --- @param framerateLimit number nouveau framerate, framerateLimit > 0 et framerateLimit ~= NaN.
 function AppContext:setFramerateLimit(framerateLimit) end
 
+--- Ferme la fenêtre de jeu sous-jacente.
+function AppContext:sendKillSignal() end
+
 
 --- @class Topi Interface d'accès des modules de topi.
 --- @field App App Interface vers la manipulation d'applications graphique sur topi.
