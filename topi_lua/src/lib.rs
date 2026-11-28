@@ -46,6 +46,11 @@ impl LuaUserData for LuaApp {
             this.0.run();
             Ok(())
         });
+
+        methods.add_method_mut("setFramerateLimit", |_, this, framerate: f64| {
+            this.0.set_framerate_limit(framerate);
+            Ok(())
+        });
     }
 }
 
@@ -113,6 +118,13 @@ impl AppLogic for LuaAppLogic {
 struct LuaAppContext<'a>(&'a mut AppContext);
 
 impl<'a> LuaUserData for LuaAppContext<'a> {
+    fn add_methods<M: LuaUserDataMethods<Self>>(methods: &mut M) {
+        methods.add_method_mut("setFramerateLimit", |_, this, framerate: f64| {
+            this.0.set_framerate_limit(framerate);
+            Ok(())
+        });
+    }
+
     fn add_fields<F: LuaUserDataFields<Self>>(fields: &mut F) {
         fields.add_field_method_get("input", |_, this| Ok(LuaInputContext::new(this.0.input.clone())));
     }

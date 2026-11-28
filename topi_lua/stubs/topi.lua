@@ -79,6 +79,10 @@ function App.new(title, width, height, logic) end
 --- Lance l'exécution du jeu, ne s'arrête pas tant que la fenêtre n'est pas fermée.
 function App:run() end
 
+--- Change le taux de rafraichissement d'image de la fenêtre sous-jacente.
+--- @param framerateLimit number nouveau framerate de la fenêtre, framerateLimit > 0 && framerateLimit ~= NaN.
+function App:setFramerateLimit(framerateLimit) end
+
 
 --- @class RenderContext Interface sur la manipulation graphique de topi.
 local RenderContext = {}
@@ -179,6 +183,10 @@ InputContext.__index = InputContext
 local AppContext = {}
 AppContext.__index = AppContext
 AppContext.input = InputContext
+
+--- Modifie la limite de framerate courante à la fenêtre sous-jacente.
+--- @param framerateLimit number nouveau framerate, framerateLimit > 0 et framerateLimit ~= NaN.
+function AppContext:setFramerateLimit(framerateLimit) end
 
 
 --- @class Topi Interface d'accès des modules de topi.

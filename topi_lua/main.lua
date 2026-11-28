@@ -12,6 +12,8 @@ end
 --- @param dt number delta time capé au framerate de la fenêtre courante.
 --- @param ctxt AppContext contexte d'exécution de la fenêtre courante.
 function App:update(dt, ctxt)
+  print(dt)
+  ctxt:setFramerateLimit(120)
 end
 
 --- Interface d'affichage appelées par topi.
