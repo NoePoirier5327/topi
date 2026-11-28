@@ -177,6 +177,60 @@ function RenderContext:setFont(fontPath, fontSize) end
 local InputContext = {}
 InputContext.__index = InputContext
 
+--- Vérifie que la touche en paramètre est maintenue par l'utilisateur.
+--- @param key integer touche dont on veut vérifier si elle est maintenue, key >= 0.
+--- @return boolean true si elle est maintenue, false sinon.
+function InputContext:isKeyHeld(key) end
+
+--- Vérifie que la touche en paramètre est pressée par l'utilisateur.
+--- @param key integer touche dont on veut vérifier si elle est pressée, key >= 0.
+--- @return boolean true si elle est pressée, false sinon.
+function InputContext:isKeyPressed(key) end
+
+--- Vérifie qu'une touche (n'importe laquelle) est maintenue par l'utilisateur.
+--- @return boolean true si une touche est maintenue, false sinon.
+function InputContext:isAnyKeyHeld() end
+
+--- Vérifie qu'une touche (n'importe laquelle) est pressée par l'utilisateur.
+--- @return boolean true si une touche est pressée, false sinon.
+function InputContext:isAnyKeyPressed() end
+
+--- Renvoie la dernière touche pressée par l'utilisateur sous forme de caractère.
+--- @return string touche pressée par l'utilisateur.
+function InputContext:getLastKbInput() end
+
+--- Vérifie que n'importe quelle touche de la souris est pressée.
+--- @return boolean true elle a été pressée, false sinon.
+function InputContext:isAnyMouseButtonClicked() end
+
+--- Vérifie que la touche gauche de la souris est pressée.
+--- @return boolean true elle l'a été, false sinon.
+function InputContext:isLeftMouseButtonClicked() end
+
+--- Vérifie que la touche droite de la souris est pressée.
+--- @return boolean true elle l'a été, false sinon.
+function InputContext:isRightMouseButtonClicked() end
+
+--- Vérifie que n'importe quelle touche de la souris est maintenue.
+--- @return boolean true elle l'est, false sinon.
+function InputContext:isAnyMouseButtonHeld() end
+
+--- Vérifie que la touche gauche de la souris est maintenue.
+--- @return boolean true elle l'est, false sinon.
+function InputContext:isLeftMouseButtonHeld() end
+
+--- Vérifie que la touche droite de la souris est maintenue.
+--- @return boolean true elle l'est, false sinon.
+function InputContext:isRightMouseButtonHeld() end
+
+--- Vérifie que la touche gauche de la souris a été relâchée.
+--- @return boolean true elle l'a été, false sinon.
+function InputContext:isLeftMouseButtonReleased() end
+
+--- Vérifie que la touche droite de la souris a été relâchée.
+--- @return boolean true elle l'a été, false sinon.
+function InputContext:isRightMouseButtonReleased() end
+
 
 --- @class AppContext contexte d'exécution derrière une instance de `App`, permet notemment de manipuler les entrées claviers.
 --- @field input InputContext contexte de manipulation des entrées sur la fenêtre de jeu (clavier, souris, mannette etc...).
