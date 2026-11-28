@@ -22,6 +22,31 @@ impl LuaColor {
         Self(Color::RGBA(r, g, b, a))
     }
 
+    /// Exporte le type courant vers lua.
+    pub fn export_lua(lua: &Lua) -> LuaResult<LuaTable> {
+        let color_export = lua.create_table()?;
+
+        color_export.set(
+            "new",
+            lua.create_function(|_, (r, g, b, a): (u8, u8, u8, Option<u8>)| {
+                Ok(LuaColor::new(r, g, b, a.unwrap_or(255)))
+            })?
+        )?;
+
+        color_export.set("WHITE", lua.create_userdata(LUA_WHITE)?)?;
+        color_export.set("BLACK", lua.create_userdata(LUA_BLACK)?)?;
+        color_export.set("RED", lua.create_userdata(LUA_RED)?)?;
+        color_export.set("GREEN", lua.create_userdata(LUA_GREEN)?)?;
+        color_export.set("BLUE", lua.create_userdata(LUA_BLUE)?)?;
+        color_export.set("ORANGE", lua.create_userdata(LUA_ORANGE)?)?;
+        color_export.set("YELLOW", lua.create_userdata(LUA_YELLOW)?)?;
+        color_export.set("CYAN", lua.create_userdata(LUA_CYAN)?)?;
+        color_export.set("PINK", lua.create_userdata(LUA_PINK)?)?;
+        color_export.set("TRANSPARENT", lua.create_userdata(LUA_TRANSPARENT)?)?;
+
+        Ok(color_export)
+    }
+
     /// Renvoie la valeur au format topi wrappée dans l'instance courante.
     pub fn as_topi_format(&self) -> Color {
         self.0

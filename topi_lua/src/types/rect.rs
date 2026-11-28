@@ -10,6 +10,18 @@ impl LuaRect {
         Self(Rect::new(x, y, w, h))
     }
 
+    /// Exporte le type courant vers lua.
+    pub fn export_lua(lua: &Lua) -> LuaResult<LuaTable> {
+        let rect_export = lua.create_table()?;
+        rect_export.set(
+            "new",
+            lua.create_function(|_, (x, y, w, h): (i32, i32, u32, u32)| {
+                Ok(LuaRect::new(x, y, w, h))
+            })?
+        )?;
+        Ok(rect_export)
+    }
+
     /// Renvoie la valeur wrappée dans l'instance courante.
     pub fn as_topi_format(&self) -> Rect {
         self.0

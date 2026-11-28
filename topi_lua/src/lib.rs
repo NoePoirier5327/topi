@@ -8,8 +8,6 @@ use render::LuaRenderContext;
 use mlua::prelude::*;
 use topi_core::{App, AppContext, AppLogic, RenderContext};
 
-use crate::types::color::*;
-
 /// Point d'entré vers le module lua.
 #[mlua::lua_module]
 fn topi(lua: &Lua) -> LuaResult<LuaTable> {
@@ -18,9 +16,7 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
 
     // Tables contenants les points d'accès vers les composantes de topi.
     let app_export = lua.create_table()?;
-    let types_export = lua.create_table()?;
-    let color_export = lua.create_table()?;
-    let rect_export = lua.create_table()?;
+    let types_export = types::export_types_lua(lua)?;
 
     app_export.set(
         "new",
@@ -31,35 +27,7 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
         })?
     )?;
 
-    color_export.set(
-        "new",
-        lua.create_function(|_, (r, g, b, a): (u8, u8, u8, Option<u8>)| {
-            Ok(LuaColor::new(r, g, b, a.unwrap_or(255)))
-        })?
-    )?;
-
-    color_export.set("WHITE", lua.create_userdata(LUA_WHITE)?)?;
-    color_export.set("BLACK", lua.create_userdata(LUA_BLACK)?)?;
-    color_export.set("RED", lua.create_userdata(LUA_RED)?)?;
-    color_export.set("GREEN", lua.create_userdata(LUA_GREEN)?)?;
-    color_export.set("BLUE", lua.create_userdata(LUA_BLUE)?)?;
-    color_export.set("ORANGE", lua.create_userdata(LUA_ORANGE)?)?;
-    color_export.set("YELLOW", lua.create_userdata(LUA_YELLOW)?)?;
-    color_export.set("CYAN", lua.create_userdata(LUA_CYAN)?)?;
-    color_export.set("PINK", lua.create_userdata(LUA_PINK)?)?;
-    color_export.set("TRANSPARENT", lua.create_userdata(LUA_TRANSPARENT)?)?;
-
-    rect_export.set(
-        "new",
-        lua.create_function(|_, (x, y, w, h): (i32, i32, u32, u32)| {
-            Ok(types::rect::LuaRect::new(x, y, w, h))
-        })?
-    )?;
-
     // Accès dans l'export global.
-    types_export.set("Color", color_export)?;
-    types_export.set("Rect", rect_export)?;
-
     exports.set("App", app_export)?;
     exports.set("types", types_export)?;
 
