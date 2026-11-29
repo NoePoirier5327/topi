@@ -1,5 +1,6 @@
 use mlua::prelude::*;
 use topi_core::InputContext;
+use crate::types::point::LuaPoint2i;
 
 /// Wrapper lua pour le InputContext de topi.
 pub struct LuaInputContext(InputContext);
@@ -35,7 +36,9 @@ impl LuaUserData for LuaInputContext {
             Ok(this.0.borrow().get_last_kb_input())
         });
 
-        // TODO Implémenter Point2I pour getMousePos
+        methods.add_method("getMousePos", |_, this, _: ()| {
+            Ok(LuaPoint2i::from(this.0.borrow().get_mouse_pos()))
+        });
 
         methods.add_method("isAnyMouseButtonClicked", |_, this, _: ()| {
             Ok(this.0.borrow().is_any_mouse_button_clicked())

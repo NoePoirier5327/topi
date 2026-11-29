@@ -13,7 +13,7 @@ end
 --- @param ctxt AppContext contexte d'exécution de la fenêtre courante.
 function App:update(dt, ctxt)
   print(dt)
-  
+
   if ctxt.input:isRightMouseButtonHeld() then
     ctxt:setFramerateLimit(10)
   end
@@ -21,6 +21,8 @@ function App:update(dt, ctxt)
   if ctxt.input:isRightMouseButtonReleased() then
     ctxt:setFramerateLimit(120)
   end
+
+  print(ctxt.input:getMousePos())
 end
 
 --- Interface d'affichage appelées par topi.

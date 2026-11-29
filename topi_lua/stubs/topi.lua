@@ -51,13 +51,61 @@ Rect.__index = Rect
 function Rect.new(x, y, w, h) end
 
 
+--- @class Point2i Point sur un plan cartésien défini sur les entiers.
+--- @field x integer coordonnée en x du point courant.
+--- @field y integer coordonnée en y du point courant.
+local Point2i = {}
+Point2i.__index = Point2i
+
+--- Construit un nouveau point 2d.
+--- @param x integer coordonnée en x du nouveau point.
+--- @param y integer coordonnée en y du nouveau point.
+--- @return Point2i instance vers le nouveau point.
+function Point2i.new(x, y) end
+
+--- Calcule la distance entre le point courant et celui en paramètre.
+--- @param p Point2i point avec lequel on veut connaitre la distance entre le courant et lui.
+--- @return number distance entre le point courant et celui en paramètre.
+function Point2i:dist(p) end
+
+--- Renvoie une chaine de caractère affichable représentant le point courant.
+--- @return string chaine de caractère représentant le point courant.
+function Point2i:__tostring() end
+
+
+--- @class Point2f Point sur un plan cartésien défini sur les réels.
+--- @field x number coordonnée en x du point courant.
+--- @field y number coordonnée en y du point courant.
+local Point2f = {}
+Point2f.__index = Point2f
+
+--- Construit un nouveau point 2d.
+--- @param x number coordonnée en x du nouveau point.
+--- @param y number coordonnée en y du nouveau point.
+--- @return Point2f instance vers le nouveau point.
+function Point2f.new(x, y) end
+
+--- Calcule la distance entre le point courant et celui en paramètre.
+--- @param p Point2f point avec lequel on veut connaitre la distance entre le courant et lui.
+--- @return number distance entre le point courant et celui en paramètre.
+function Point2f:dist(p) end
+
+--- Renvoie une chaine de caractère affichable représentant le point courant.
+--- @return string chaine de caractère représentant le point courant.
+function Point2f:__tostring() end
+
+
 --- @class types Interface d'accès aux types préfabriqués dans topi.
 --- @field Color Color Interface vers la gestion des couleurs affichables dans topi.
 --- @field Rect Rect Interface vers la gestion des rectangle dans topi.
+--- @field Point2i Point2i Interface vers la gestion des points en deux dimensions composés d'entiers.
+--- @field Point2f Point2f Interface vers la gestion des point en deux dimensions composés de réels.
 local types = {}
 types.__index = types
 types.Color = Color
 types.Rect = Rect
+types.Point2i = Point2i
+types.Point2f = Point2f
 
 
 --- @class App interface vers l'application graphique de topi.
@@ -198,6 +246,10 @@ function InputContext:isAnyKeyPressed() end
 --- Renvoie la dernière touche pressée par l'utilisateur sous forme de caractère.
 --- @return string touche pressée par l'utilisateur.
 function InputContext:getLastKbInput() end
+
+--- Renvoie la position de la souris sur la fenêtre courante.
+--- @return Point2i point correspondant à la position courante de la souris.
+function InputContext:getMousePos() end
 
 --- Vérifie que n'importe quelle touche de la souris est pressée.
 --- @return boolean true elle a été pressée, false sinon.
