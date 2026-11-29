@@ -6,10 +6,10 @@ members = [
 ]
 resolver = "2"
 exclude = [
-  "examples/bouncing_balls",
-  "examples/isometric_tilemap",
-  "examples/physics_simulation",
-  "examples/tetris"
+  "examples/rust/bouncing_balls",
+  "examples/rust/isometric_tilemap",
+  "examples/rust/physics_simulation",
+  "examples/rust/tetris"
 ]
 
 [workspace.package]
