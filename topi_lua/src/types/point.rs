@@ -41,7 +41,7 @@ impl LuaUserData for LuaPoint2f {
         });
 
         methods.add_meta_method("__tostring", |_, this, _: ()| {
-            let to_disp = format!("({},{})", this.0.get_x(), this.0.get_y());
+            let to_disp = format!("Point2F ({},{})", this.0.get_x(), this.0.get_y());
             Ok(to_disp)
         });
     }
@@ -100,7 +100,7 @@ impl LuaUserData for LuaPoint2i {
         });
 
         methods.add_meta_method("__tostring", |_, this, _: ()| {
-            let to_disp = format!("({},{})", this.0.get_x(), this.0.get_y());
+            let to_disp = format!("Point2I ({},{})", this.0.get_x(), this.0.get_y());
             Ok(to_disp)
         });
     }
