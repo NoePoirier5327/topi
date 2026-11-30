@@ -139,10 +139,6 @@ function Vector2D:__tostring() end
 --- @field Vector2D Vector2D Interface vers la gestion de vecteur en deux dimensions composés de réels.
 local types = {}
 types.__index = types
-types.Color = Color
-types.Rect = Rect
-types.Point2i = Point2i
-types.Point2f = Point2f
 
 
 --- @class App interface vers l'application graphique de topi.
@@ -325,7 +321,6 @@ function InputContext:isRightMouseButtonReleased() end
 --- @field input InputContext contexte de manipulation des entrées sur la fenêtre de jeu (clavier, souris, mannette etc...).
 local AppContext = {}
 AppContext.__index = AppContext
-AppContext.input = InputContext
 
 --- Modifie la limite de framerate courante à la fenêtre sous-jacente.
 --- @param framerateLimit number nouveau framerate, framerateLimit > 0 et framerateLimit ~= NaN.
@@ -424,7 +419,5 @@ keycode.__index = keycode
 --- @field keycode keycode Interface vers les touches (de clavier ou manette) gérées par topi.
 local Topi = {}
 Topi.__index = Topi
-Topi.types = types
-Topi.keycode = keycode
 
 return Topi
