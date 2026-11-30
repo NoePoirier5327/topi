@@ -441,6 +441,16 @@ function toolkit.numberRandrange(a, b) end
 --- @return integer nombre aléatoire généré entre a et b.
 function toolkit.integerRandrange(a, b) end
 
+--- Calcul la distance entre les deux points en paramètres, tout les deux représentés par leurs coordonnées.
+---
+--- @param x1 number coordonnée en x du premier point.
+--- @param x2 number coordonnée en x du second point.
+--- @param y1 number coordonnée en y du premier point.
+--- @param y2 number coordonnée en y du second point.
+---
+--- @return number
+function toolkit.dist2d(x1, x2, y1, y2) end
+
 
 --- @class Topi Interface d'accès des modules de topi.
 --- @field App App Interface vers la manipulation d'applications graphique sur topi.
