@@ -48,12 +48,15 @@ function App:display(renderer)
   renderer:setFont("./JetBrainsMonoNerdFont-Bold.ttf", 30)
   renderer:drawText("Hello world!", 10, 200)
 
+  renderer:setImageScale(1)
   renderer:drawImage("./tileset.png", 300, 5)
-  renderer:drawScaledImage("./tileset.png", 300, 50, 2.0)
+
+  renderer:setImageScale(3.0)
+  renderer:drawImage("./tileset.png", 300, 50)
 
   renderer:drawImagePart(
     "./tileset.png",
-    300, 150, 3.0,
+    300, 150,
     topi.types.Rect.new(64, 0, 32, 32)
   )
 end

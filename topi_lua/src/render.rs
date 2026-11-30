@@ -41,14 +41,9 @@ impl<'a> LuaUserData for LuaRenderContext<'a> {
             Ok(())
         });
 
-        methods.add_method_mut("drawScaledImage", |_, this, (path, x, y, scale): (String, i32, i32, f64)| {
-            this.0.draw_scaled_image(&path, x, y, scale);
-            Ok(())
-        });
-
-        methods.add_method_mut("drawImagePart", |_, this, (path, x, y, scale, target_img): (String, i32, i32, f64, LuaAnyUserData)| {
+        methods.add_method_mut("drawImagePart", |_, this, (path, x, y, target_img): (String, i32, i32, LuaAnyUserData)| {
             let rect = target_img.borrow::<LuaRect>()?;
-            this.0.draw_image_part(&path, x, y, scale, &rect.as_topi_format());
+            this.0.draw_image_part(&path, x, y, &rect.as_topi_format());
             Ok(())
         });
 
@@ -81,6 +76,11 @@ impl<'a> LuaUserData for LuaRenderContext<'a> {
 
         methods.add_method_mut("setFont", |_, this, (font, font_size): (String, u16)| {
             this.0.set_font(&font, font_size);
+            Ok(())
+        });
+
+        methods.add_method_mut("setImageScale", |_, this, scale: f64| {
+            this.0.set_image_scale(scale);
             Ok(())
         });
     }

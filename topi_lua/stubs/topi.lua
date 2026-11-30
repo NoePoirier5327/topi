@@ -204,30 +204,22 @@ function RenderContext:drawText(msg, x, y) end
 
 --- Affiche une image sur la fenêtre de jeu.
 --- Si l'image n'est pas accessible via `path`, la fonction lève une erreur.
+--- Pour modifier l'échelle de rendue de l'image, utilisez la méthode `setImageScale`.
 ---
 --- @param path string chemin vers l'image à afficher.
 --- @param x integer position du bord gauche de l'image à afficher.
 --- @param y integer position du bord haut de l'image à afficher.
 function RenderContext:drawImage(path, x, y) end
 
---- Affiche une image sur la fenêtre de jeu avec possibilitée de changer son échelle de rendue.
---- Si l'image n'est pas accessible via `path`, la fonction lève une erreur.
----
---- @param path string chemin vers l'image à afficher.
---- @param x integer position du bord gauche de l'image à afficher.
---- @param y integer position du bord haut de l'image à afficher.
---- @param scale number échelle de rendue à appliquer à l'image en paramètre, scale >= 0.
-function RenderContext:drawScaledImage(path, x, y, scale) end
-
 --- Affiche une portion d'une image sur la fenêtre de jeu avec possibilitée de changer son échelle de rendue.
 --- Si l'image n'est pas accessible via `path`, la fonction lève une erreur.
+--- Pour modifier l'échelle de rendue de l'image, utilisez la méthode `setImageScale`.
 ---
 --- @param path string chemin vers l'image à manipuler.
 --- @param x integer position du bord gauche de l'image à afficher.
 --- @param y integer position du bord haut de l'image à afficher.
---- @param scale number échelle de rendue à appliquer à l'image en paramètre, scale >= 0.
 --- @param target Rect rectangle ciblant la portion de l'image à afficher.
-function RenderContext:drawImagePart(path, x, y, scale, target) end
+function RenderContext:drawImagePart(path, x, y, target) end
 
 --- Modifie la couleur d'affichage principale.
 --- @param color Color nouvelle couleur attribuée au renderer courant.
@@ -252,6 +244,11 @@ function RenderContext:disableFilling() end
 --- @param fontPath string chemin vers la police à charger pour l'affichage.
 --- @param fontSize integer taille de la police à l'affichage.
 function RenderContext:setFont(fontPath, fontSize) end
+
+--- Modifie l'échelle de rendue des images dans topi.
+--- Si scale < 0 alors la méthode lève une erreur.
+--- @param scale number nouvelle échelle de rendue pour l'affichage des images par topi, scale >= 0.
+function RenderContext:setImageScale(scale) end
 
 
 --- @class InputContext interface de manipulation des entrées sur la fenêtre de jeu (entrées claviers, souris, mannette etc...).
