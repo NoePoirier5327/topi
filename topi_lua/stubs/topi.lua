@@ -298,11 +298,96 @@ function AppContext:setFramerateLimit(framerateLimit) end
 function AppContext:sendKillSignal() end
 
 
+--- @class keycode Interface vers les touches (de clavier ou de manette) gérées par topi.
+--- @field KEY_RETURN integer
+--- @field KEY_ESCAPE integer
+--- @field KEY_BACKSPACE integer
+--- @field KEY_TAB integer
+--- @field KEY_RSHIFT integer
+--- @field KEY_LSHIFT integer
+--- @field KEY_CAPSLOCK integer
+--- @field KEY_SPACE integer
+--- @field KEY_RCTRL integer
+--- @field KEY_LCTRL integer
+--- @field KEY_EXCLAM integer
+--- @field KEY_AT integer
+--- @field KEY_HASH integer
+--- @field KEY_DOLLAR integer
+--- @field KEY_PERCENT integer
+--- @field KEY_CARET integer
+--- @field KEY_AMPERSAND integer
+--- @field KEY_ASTERISK integer
+--- @field KEY_RPAREN integer
+--- @field KEY_LPAREN integer
+--- @field KEY_MINUS integer
+--- @field KEY_UNDERSCORE integer
+--- @field KEY_PLUS integer
+--- @field KEY_EQUAL integer
+--- @field KEY_RBRACKET integer
+--- @field KEY_LBRACKET integer
+--- @field KEY_SEMICOLON integer
+--- @field KEY_COLON integer
+--- @field KEY_SINGLEQUOTE integer
+--- @field KEY_DOUBLEQUOTE integer
+--- @field KEY_BACKQUOTE integer
+--- @field KEY_COMMA integer
+--- @field KEY_DOT integer
+--- @field KEY_SLASH integer
+--- @field KEY_BACKSLASH integer
+--- @field KEY_LESS integer
+--- @field KEY_GREATER integer
+--- @field KEY_QUESTION integer
+--- @field KEY_0 integer
+--- @field KEY_1 integer
+--- @field KEY_2 integer
+--- @field KEY_3 integer
+--- @field KEY_4 integer
+--- @field KEY_5 integer
+--- @field KEY_6 integer
+--- @field KEY_7 integer
+--- @field KEY_8 integer
+--- @field KEY_9 integer
+--- @field KEY_A integer
+--- @field KEY_B integer
+--- @field KEY_C integer
+--- @field KEY_D integer
+--- @field KEY_E integer
+--- @field KEY_F integer
+--- @field KEY_G integer
+--- @field KEY_H integer
+--- @field KEY_I integer
+--- @field KEY_J integer
+--- @field KEY_K integer
+--- @field KEY_L integer
+--- @field KEY_M integer
+--- @field KEY_N integer
+--- @field KEY_O integer
+--- @field KEY_P integer
+--- @field KEY_Q integer
+--- @field KEY_R integer
+--- @field KEY_S integer
+--- @field KEY_T integer
+--- @field KEY_U integer
+--- @field KEY_V integer
+--- @field KEY_W integer
+--- @field KEY_X integer
+--- @field KEY_Y integer
+--- @field KEY_Z integer
+--- @field KEY_UP integer
+--- @field KEY_DOWN integer
+--- @field KEY_RIGHT integer
+--- @field KEY_LEFT integer
+local keycode = {}
+keycode.__index = keycode
+
+
 --- @class Topi Interface d'accès des modules de topi.
 --- @field App App Interface vers la manipulation d'applications graphique sur topi.
 --- @field types types Interface vers la manipulation des types préfabriqués pour l'utilisateur dans topi.
+--- @field keycode keycode Interface vers les touches (de clavier ou manette) gérées par topi.
 local Topi = {}
 Topi.__index = Topi
 Topi.types = types
+Topi.keycode = keycode
 
 return Topi

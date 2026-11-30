@@ -22,6 +22,10 @@ function App:update(dt, ctxt)
     ctxt:setFramerateLimit(120)
   end
 
+  if ctxt.input:isKeyPressed(topi.keycode.KEY_SPACE) then
+    ctxt:sendKillSignal()
+  end
+
   print(ctxt.input:getMousePos())
 end
 

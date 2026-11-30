@@ -1,4 +1,5 @@
 mod input;
+mod keycode;
 mod render;
 mod types;
 
@@ -17,6 +18,7 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
     // Tables contenants les points d'accès vers les composantes de topi.
     let app_export = lua.create_table()?;
     let types_export = types::export_types_lua(lua)?;
+    let keycode_export = keycode::export_lua(lua)?;
 
     app_export.set(
         "new",
@@ -30,6 +32,7 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
     // Accès dans l'export global.
     exports.set("App", app_export)?;
     exports.set("types", types_export)?;
+    exports.set("keycode", keycode_export)?;
 
     // Renvoie de l'export lua.
     Ok(exports)
