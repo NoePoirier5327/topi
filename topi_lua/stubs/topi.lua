@@ -413,7 +413,71 @@ local keycode = {}
 keycode.__index = keycode
 
 
+--- @class Timer Minuteur basant son fonctionnement sur l'heure système courante.
+local Timer = {}
+Timer.__index = Timer
+
+--- Construit un nouveau minuteur commençant directement sur l'heure à l'appel et attendant le nombre de millisecondes
+--- en paramètres.
+--- Si le paramètre est négatif, la fonction lève une erreur.
+---
+--- @param millisecondsToWait integer Temps à attendre pour le minuteur sous forme de millisecondes, millisecondsToWait >= 0.
+--- @return Timer Instance vers le nouveau minuteur.
+function Timer.new(millisecondsToWait) end
+
+--- Renvoie le temps d'attente associé à l'instance courante sous forme de millisecondes.
+--- @return integer Temps d'attente associé à l'instance.
+function Timer:getMillisecondsToWait() end
+
+--- Modifie le temps d'attente associé à l'instance courante, si le nouveau temps d'attente est
+--- négatif, la méthode lève une erreur.
+--- @param millisecondsToWait integer nouveau temps d'attente à associer à l'instance, millisecondsToWait >= 0.
+function Timer:setMillisecondsToWait(millisecondsToWait) end
+
+--- Renvoie le temps écoulé depuis le lancement du minuteur courant.
+--- @return integer temps écoulé depuis le lancement du minuteur sous forme de millisecondes.
+function Timer:getElapsedMilliseconds() end
+
+--- Vérifie si le minuteur courant à finis d'attendre.
+--- @return boolean true le minuteur a finis d'attendre, false sinon.
+function Timer:finished() end
+
+--- Relance le minuteur, se base sur l'heure courante du système.
+function Timer:restart() end
+
+--- Fige l'exécution courante tant que le minuteur n'a pas atteint le temps qu'il était censé attendre.
+function Timer:wait() end
+
+
+--- @class Chronometer Chronomètre basé sur l'heure courante au système.
+local Chronometer = {}
+Chronometer.__index = Chronometer
+
+--- Construit un nouveau chronomètre sur l'heure système.
+--- @return Chronometer Instance vers le nouveau chronomètre.
+function Chronometer.new() end
+
+--- Renvoie le temps écoulé depuis le lancement du chronomètre courant sous forme de millisecondes.
+--- @return integer temps écoulé depuis le lancement du chronomètre.
+function Chronometer:getElapsedMilliseconds() end
+
+--- Relance le chronomètre courant, base son heure d'activation sur l'heure système courante.
+function Chronometer:restart() end
+
+
+--- @class time Interface sur la gestion du temps dans topi.
+--- @field Timer Timer Minuteur de topi, se base sur le temps système.
+--- @field Chronometer Chronometer Chronomètre de topi, se base sur le temps système.
+local time = {}
+time.__index = time
+
+--- Renvoie l'heure courante sur le système sous forme de millisecondes.
+--- @return integer heure courante sur le système sous forme de millisecondes.
+function time.nowAsMilliseconds() end
+
+
 --- @class toolkit Interface vers les fonctions préfabriquées par topi.
+--- @field time time Interface vers les fonctions de manipulation du temps (chronomètres, minuteurs ...).
 local toolkit = {}
 toolkit.__index = toolkit
 

@@ -1,3 +1,5 @@
+mod time;
+
 use mlua::prelude::*;
 use topi_core::toolkit::rand::{random, randrange};
 use topi_core::toolkit::dist::dist_2d;
@@ -33,6 +35,9 @@ pub fn export_lua(lua: &Lua) -> LuaResult<LuaTable> {
             Ok(dist_2d(x1, x2, y1, y2))
         })?
     )?;
+
+    let time_export = time::export_lua(lua)?;
+    export.set("time", time_export)?;
 
     Ok(export)
 }
