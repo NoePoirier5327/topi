@@ -147,7 +147,7 @@ App.__index = App
 
 --- Construit une nouvelle application graphique (fenêtre) appliquant la logique `logic` à son exécution.
 --- Logic doit contenir une fonction `update` et une fonction `display` prenant respectivement en paramètre
---- un number et un AppContext pour update et un RenderContext pour display.
+--- un number (le delta time calculé en secondes) et un AppContext pour update et un RenderContext pour display.
 ---
 --- @param title string Titre de la nouvelle fenêtre de jeu.
 --- @param width integer Largeur de la nouvelle fenêtre de jeu, width >= 0.

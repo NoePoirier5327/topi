@@ -169,7 +169,7 @@ pub trait AppLogic {
     /// Interface de mise à jour de la logique de jeu interne.
     ///
     /// # Argument
-    /// * `dt` delta time courant à l'instance App sous-jacente.
+    /// * `dt` delta time courant à l'instance App sous-jacente, calculé en secondes.
     /// * `ctxt` contexte d'exécution associé à l'instance de App sous-jacente.
     fn update(&mut self, dt: f64, ctxt: &mut AppContext);
 
