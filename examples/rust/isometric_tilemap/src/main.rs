@@ -100,11 +100,12 @@ impl topi::AppLogic for App {
             let screen_y = ((iso_y - self.camera_y as f64) * self.camera_zoom) as i32;
 
             if let Some(src) = self.tileset.get(&tile) {
+                renderer.set_image_scale(self.camera_zoom);
+
                 renderer.draw_image_part(
                     &self.tileset_path,
                     screen_x,
                     screen_y,
-                    self.camera_zoom,
                     src
                 );
             }

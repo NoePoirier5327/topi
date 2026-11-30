@@ -31,6 +31,7 @@ pub fn update_render_context(renderer: &mut RenderContext) {
 pub struct RenderContext {
     resource_manager: Rc<ResourceManager>,
     render_manager: RenderManager,
+    image_scale: f64
 }
 
 impl RenderContext {
@@ -55,6 +56,7 @@ impl RenderContext {
         Self {
             resource_manager,
             render_manager: RenderManager::new(canvas, window_width, window_height),
+            image_scale: 1f64
         }
     }
 
@@ -118,7 +120,8 @@ impl RenderContext {
         self.render_manager.draw_text(surface, x, y);
     }
 
-    /// Affiche une image en fonction de sa position cible.
+    /// Affiche une image en fonction de sa position cible, lui applique l'échelle de rendu mis en
+    /// place via `set_image_scale`.
     ///
     /// # Arguments
     /// * `img_path` chemin vers l'image à afficher.
@@ -127,38 +130,23 @@ impl RenderContext {
     #[inline]
     pub fn draw_image(&mut self, img_path: &str, x: i32, y: i32) {
         let surface = self.resource_manager.new_img_surface(img_path).unwrap();
-        let dst_rect = Rect::new(x, y, surface.width(), surface.height());
+        let dst_rect = Rect::new(x, y, (surface.width() as f64 * self.image_scale) as u32, (surface.height() as f64 * self.image_scale) as u32);
         self.render_manager.draw_image(surface, None, dst_rect);
     }
 
-    /// Affiche une image en fonction de sa position cible et de son échelle de rendu.
-    ///
-    /// # Arguments
-    /// * `img_path` chemin vers l'image à afficher.
-    /// * `x` position en x de l'image à afficher.
-    /// * `y` position en y de l'image à afficher.
-    /// * `scale` échelle de rendu de l'image à afficher.
-    #[inline]
-    pub fn draw_scaled_image(&mut self, img_path: &str, x: i32, y: i32, scale: f64) {
-        assert!(scale >= 0f64, "The image scale can't be negative.");
-        let surface = self.resource_manager.new_img_surface(img_path).unwrap();
-        let dst_rect = Rect::new(x, y, (surface.width() as f64 * scale) as u32, (surface.height() as f64 * scale) as u32);
-        self.render_manager.draw_image(surface, None, dst_rect);
-    }
-
-    /// Affiche une portion de l'image dont le chemin est en paramètre.
+    /// Affiche une portion de l'image dont le chemin est en paramètre, l'échelle de rendue chargée
+    /// dans l'instance courante s'applique à l'image à afficher ici.
+    /// Cette échelle se modifie via `set_image_scale`.
     ///
     /// # Arguments
     /// * `img_path` chemin vers l'image dont on veut afficher une portion.
     /// * `x` position gauche sur la fenêtre de jeu de l'image qu'on veut afficher.
     /// * `y` position en hauteur sur la fenêtre de jeu de l'image qu'on veut afficher.
-    /// * `scale` échelle de rendue de l'image sur la fenêtre de jeu.
     /// * `target_img` cible la portion qu'on veut afficher sur l'image dont on a le chemin en paramètre.
     #[inline]
-    pub fn draw_image_part(&mut self, img_path: &str, x: i32, y: i32, scale: f64, target_img: &crate::types::rect::Rect) {
-        assert!(scale >= 0f64, "The image scale can't be negative.");
+    pub fn draw_image_part(&mut self, img_path: &str, x: i32, y: i32, target_img: &crate::types::rect::Rect) {
         let surface = self.resource_manager.new_img_surface(img_path).unwrap();
-        let dst_rect = Rect::new(x, y, (target_img.width() as f64 * scale) as u32, (target_img.height() as f64 * scale) as u32);
+        let dst_rect = Rect::new(x, y, (target_img.width() as f64 * self.image_scale) as u32, (target_img.height() as f64 * self.image_scale) as u32);
         self.render_manager.draw_image(surface, Some(*target_img), dst_rect);
     }
 
@@ -209,5 +197,13 @@ impl RenderContext {
     #[inline]
     pub fn set_font(&mut self, font_path: &str, font_size: u16) {
         self.render_manager.set_font(font_path, font_size);
+    }
+
+    /// Modifie l'échelle de rendue des images affichables par topi.
+    /// Si l'échelle en paramètre est négative alors lève une erreur.
+    #[inline]
+    pub fn set_image_scale(&mut self, scale: f64) {
+        assert!(scale >= 0f64, "The image scale can't be negative.");
+        self.image_scale = scale;
     }
 }
