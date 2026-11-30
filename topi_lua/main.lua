@@ -26,6 +26,14 @@ function App:update(dt, ctxt)
     ctxt:sendKillSignal()
   end
 
+  if ctxt.input:isKeyHeld(topi.keycode.KEY_RIGHT) then
+    print("qmlkjdf")
+  end
+
+  if ctxt.input:isKeyHeld(topi.keycode.KEY_LEFT) then
+    print("sutopatikuna")
+  end
+
   print(topi.toolkit.integerRandrange(2, 78))
 end
 

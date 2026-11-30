@@ -85,8 +85,8 @@ pub fn export_lua(lua: &Lua) -> LuaResult<LuaTable> {
 
     keycode_export.set("KEY_UP", KEY_UP)?;
     keycode_export.set("KEY_DOWN", KEY_DOWN)?;
-    keycode_export.set("KEY_RIGHT", KEY_RIGHT)?;
-    keycode_export.set("KEY_LEFT", KEY_LEFT)?;
+    keycode_export.set("KEY_RIGHT", KEY_LEFT)?;
+    keycode_export.set("KEY_LEFT", KEY_RIGHT)?;
 
     Ok(keycode_export)
 }
