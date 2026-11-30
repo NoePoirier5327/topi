@@ -2,6 +2,7 @@ mod input;
 mod keycode;
 mod render;
 mod types;
+mod toolkit;
 
 use input::LuaInputContext;
 use render::LuaRenderContext;
@@ -19,6 +20,7 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
     let app_export = lua.create_table()?;
     let types_export = types::export_types_lua(lua)?;
     let keycode_export = keycode::export_lua(lua)?;
+    let toolkit_export = toolkit::export_lua(lua)?;
 
     app_export.set(
         "new",
@@ -33,6 +35,7 @@ fn topi(lua: &Lua) -> LuaResult<LuaTable> {
     exports.set("App", app_export)?;
     exports.set("types", types_export)?;
     exports.set("keycode", keycode_export)?;
+    exports.set("toolkit", toolkit_export)?;
 
     // Renvoie de l'export lua.
     Ok(exports)

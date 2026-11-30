@@ -26,10 +26,7 @@ function App:update(dt, ctxt)
     ctxt:sendKillSignal()
   end
 
-  print(ctxt.input:getMousePos())
-
-  local v = topi.types.Vector2D.new(3, 4)
-  print(v)
+  print(topi.toolkit.integerRandrange(2, 78))
 end
 
 --- Interface d'affichage appelées par topi.

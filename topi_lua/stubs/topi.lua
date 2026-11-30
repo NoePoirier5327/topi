@@ -413,10 +413,40 @@ local keycode = {}
 keycode.__index = keycode
 
 
+--- @class toolkit Interface vers les fonctions préfabriquées par topi.
+local toolkit = {}
+toolkit.__index = toolkit
+
+--- Génère un nombre entre 0 et 1 inclus et le renvoie.
+--- @return number nombre aléatoire entre 0 et 1 inclus.
+function toolkit.random() end
+
+--- Génère un nombre entre ceux en paramètre et le renvoie.
+--- Si a > b alors la fonction lève une erreur.
+--- Le nombre aléatoire x doit vérifier a <= x <= b.
+---
+--- @param a number borne inférieur de l'intervalle dans lequel le nombre aléatoire est généré.
+--- @param b number borne supérieur de l'intervalle dans lequel le nombre aléatoire est généré.
+---
+--- @return number nombre aléatoire généré entre a et b.
+function toolkit.numberRandrange(a, b) end
+
+--- Génère un entier aléatoire entre les bornes en paramètre et le renvoie.
+--- si a > b alors la fonction lève une erreur.
+--- L'entier aléatoire x doit vérifier a <= x <= b.
+---
+--- @param a integer borne inférieur de l'intervalle dans lequel le nombre aléatoire est généré.
+--- @param b integer borne supérieur de l'intervalle dans lequel le nombre aléatoire est généré.
+---
+--- @return integer nombre aléatoire généré entre a et b.
+function toolkit.integerRandrange(a, b) end
+
+
 --- @class Topi Interface d'accès des modules de topi.
 --- @field App App Interface vers la manipulation d'applications graphique sur topi.
 --- @field types types Interface vers la manipulation des types préfabriqués pour l'utilisateur dans topi.
 --- @field keycode keycode Interface vers les touches (de clavier ou manette) gérées par topi.
+--- @field toolkit toolkit Interface vers les fonctions préfabriquées par topi.
 local Topi = {}
 Topi.__index = Topi
 
