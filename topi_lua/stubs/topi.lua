@@ -95,11 +95,48 @@ function Point2f:dist(p) end
 function Point2f:__tostring() end
 
 
+--- @class Vector2D Vecteur en deux dimensions composés d'un 2-uplet de réels.
+--- @field x number quantitée en x du vecteur courant.
+--- @field y number quantitée en y du vecteur courant.
+local Vector2D = {}
+Vector2D.__index = Vector2D
+
+--- Construit un nouveau vecteur avec les quantitées en paramètre.
+--- @param x number quantitée en x du nouveau vecteur.
+--- @param y number quantitée en y du nouveau vecteur.
+--- @return Vector2D Instance vers le nouveau vecteur.
+function Vector2D.new(x, y) end
+
+--- Calcul et renvoie la norme du vecteur courant.
+--- @return number norme du vecteur courant.
+function Vector2D:magnitude() end
+
+--- Calcul et renvoie la somme entre le vecteur courant et celui en paramètre.
+--- @param v Vector2D vecteur avec lequel additionner le courant.
+--- @return Vector2D Résultat de la somme entre le vecteur courant et celui en paramètre.
+function Vector2D:__add(v) end
+
+--- Calcul et renvoie la soustraction entre le vecteur courant et celui en paramètre.
+--- @param v Vector2D vecteur avec lequel soustraire le courant.
+--- @return Vector2D Résultat de la soustraction entre le vecteur courant et celui en paramètre.
+function Vector2D:__sub(v) end
+
+--- Calcul et renvoie la multiplication entre le vecteur courant et le scalaire en paramètre.
+--- @param scal number scalaire avec lequel multiplier le vecteur courant.
+--- @return Vector2D Résultat de la multiplication entre le vecteur courant et celui en paramètre.
+function Vector2D:__mul(scal) end
+
+--- Méta méthode sur l'affichage de l'instance courante.
+--- @return string chaine de caractères représentant le vecteur courant.
+function Vector2D:__tostring() end
+
+
 --- @class types Interface d'accès aux types préfabriqués dans topi.
 --- @field Color Color Interface vers la gestion des couleurs affichables dans topi.
 --- @field Rect Rect Interface vers la gestion des rectangle dans topi.
 --- @field Point2i Point2i Interface vers la gestion des points en deux dimensions composés d'entiers.
 --- @field Point2f Point2f Interface vers la gestion des point en deux dimensions composés de réels.
+--- @field Vector2D Vector2D Interface vers la gestion de vecteur en deux dimensions composés de réels.
 local types = {}
 types.__index = types
 types.Color = Color

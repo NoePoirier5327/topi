@@ -27,6 +27,9 @@ function App:update(dt, ctxt)
   end
 
   print(ctxt.input:getMousePos())
+
+  local v = topi.types.Vector2D.new(3, 4)
+  print(v)
 end
 
 --- Interface d'affichage appelées par topi.
