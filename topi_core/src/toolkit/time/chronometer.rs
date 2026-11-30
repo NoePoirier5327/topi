@@ -1,6 +1,7 @@
 //! Fichier contenant la manipulation d'un chronomètre adapté à topi.
 
 /// Chronomètre manipulant le temps sous forme de millisecondes.
+#[derive(Copy, Clone)]
 pub struct Chronometer {
     begin: u64
 }

@@ -1,6 +1,7 @@
 //! Fichier contenant un minuteur adapté à topi et son fonctionnement interne.
 
 /// Minuteur manipulant le temps en milisecondes.
+#[derive(Copy, Clone)]
 pub struct Timer {
     beginning: u64,
     milliseconds_to_wait: u64
@@ -32,13 +33,13 @@ impl Timer {
     }
 
     /// Renvoie le temps écoulé en milisecondes depuis le début du minuteur courant.
-    pub fn get_elasped_milliseconds(&self) -> u64 {
+    pub fn get_elapsed_milliseconds(&self) -> u64 {
         super::now_as_milliseconds() - self.beginning
     }
 
     /// Vérifie si le minuteur courant a fini d'attendre.
     pub fn finished(&self) -> bool {
-        self.get_elasped_milliseconds() >= self.get_milliseconds_to_wait()
+        self.get_elapsed_milliseconds() >= self.get_milliseconds_to_wait()
     }
 
     /// Relance le minuteur courant.
