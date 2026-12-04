@@ -5,6 +5,7 @@ pub mod line;
 pub mod circle;
 pub mod text;
 pub mod image;
+pub mod triangle;
 
 use sdl2::render::WindowCanvas;
 

@@ -27,5 +27,11 @@ impl AppLogic for AppTest {
         renderer.draw_rect(100, 100, 100, 100);
         renderer.draw_circle(200, 200, 50f64);
         renderer.draw_line(50, -100, 50, 700, 10);
+
+        renderer.set_stroke_weight(20);
+        renderer.draw_triangle(220, 300, 170, 390, 400, 400);
+        renderer.set_draw_color(&topi::types::color::RED);
+        renderer.set_stroke_weight(0);
+        renderer.draw_circle(220, 300, 5f64);
     }
 }

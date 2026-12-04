@@ -4,8 +4,8 @@ mod renderable;
 
 use sdl2::{pixels::Color, rect::Rect, render::{TextureCreator, WindowCanvas}, surface::Surface, video::WindowContext};
 use std::rc::Rc;
-use renderable::{Renderable, circle, line, rectangle};
-use crate::{render::render_manager::renderable::{image, text}, types};
+use renderable::{Renderable, circle, line, rectangle, triangle, image, text};
+use crate::types;
 
 /// Interface vers l'affichage de la fenêtre de jeu courante.
 pub struct RenderManager {
@@ -157,6 +157,36 @@ impl RenderManager {
         self.renderable_items.push(
             Box::new(line::Line::new(x1, y1, x2, y2, thickness, self.draw_color))
         );
+    }
+
+    /// Affiche un nouveau triangle sur la fenêtre de jeu courante.
+    ///
+    /// # Arguments
+    /// * `x1` coordonnée en x du premier sommet du triangle.
+    /// * `y1` coordonnée en y du premier sommet du triangle.
+    /// * `x2` coordonnée en x du second sommet du triangle.
+    /// * `y2` coordonnée en y du second sommet du triangle.
+    /// * `x3` coordonnée en x du troisième sommet du triangle.
+    /// * `y3` coordonnée en y du troisième sommet du triangle.
+    pub fn draw_triangle(&mut self, x1: i32, y1: i32, x2: i32, y2: i32, x3: i32, y3: i32) {
+        if !self.no_fill && self.draw_color.a != 0 && Self::triangle_is_in_window((x1, y1), (x2, y2), (x3, y3), self.window_width, self.window_height){
+            self.renderable_items.push(
+                Box::new(
+                    triangle::FilledTriangle::new(x1, y1, x2, y2, x3, y3, self.draw_color)
+                )
+            );
+        }
+
+        if self.stroke_color.a != 0 && self.stroke_weight != 0 {
+            let half_thickness = self.stroke_weight as f64 / 2f64;
+            let [a, b, c] = Self::offset_triangle_outward((x1, y1), (x2, y2), (x3, y3), half_thickness);
+
+            if Self::triangle_is_in_window(a, b, c, self.window_width, self.window_height) {
+                self.renderable_items.push(
+                    Box::new(triangle::Triangle::new(a, b, c, self.stroke_weight, self.stroke_color))
+                );
+            }
+        }
     }
 
     /// Affiche un nouveau texte sur la fenêtre sdl2.
@@ -346,5 +376,90 @@ impl RenderManager {
         }
 
         t0 < t1
+    }
+
+    /// Vérifie que le triangle représenté par les points en paramètres en bien dans la fenêtre de
+    /// jeu dont les dimensions sont elles aussi en paramètre.
+    ///
+    /// # Arguments
+    /// * `a` premier sommet du triangle.
+    /// * `b` second sommet du triangle.
+    /// * `c` troisième sommet du triangle.
+    /// * `window_width` largeur de la fenêtre de jeu cible.
+    /// * `window_height` hauteur de la fenêtre de jeu cible.
+    ///
+    /// # Return
+    /// `true` si le triangle est dans la fenêtre, `false` sinon.
+    fn triangle_is_in_window(a: (i32, i32), b: (i32, i32), c: (i32, i32), window_width: u32, window_height: u32) -> bool {
+        // On compare en i64 pour éviter un potentiel overflow sur la taille de la fenêtre.
+        let width = window_width as i64;
+        let height = window_height as i64;
+
+        [a, b, c]
+            .iter()
+            .all(|&(x, y)| {
+                x >= 0 && y >= 0 && (x as i64) < width && (y as i64) < height
+            })
+    }
+
+    /// Calcul et renvoie les points définissant un triangle agrandis de `distance`.
+    ///
+    /// # Arguments
+    /// * `a` premier sommet du triangle.
+    /// * `b` second sommet du triangle.
+    /// * `c` troisième sommet du triangle.
+    /// * `distance` distance de laquelle  agrandir le triangle.
+    ///
+    /// # Return
+    /// Tableau de trois points correspondants au coordonnées du nouveau triangle.
+    fn offset_triangle_outward(
+        a: (i32, i32),
+        b: (i32, i32),
+        c: (i32, i32),
+        distance: f64,
+    ) -> [(i32, i32); 3] {
+        let area = (b.0 - a.0) as f64 * (c.1 - a.1) as f64
+            - (b.1 - a.1) as f64 * (c.0 - a.0) as f64;
+
+        assert!(area != 0.0, "These points must form a triangle.");
+
+        // Sens du contour : nécessaire pour obtenir les normales extérieures.
+        let orientation = if area > 0.0 { 1.0 } else { -1.0 };
+
+        let offset_vertex = |prev: (i32, i32), p: (i32, i32), next: (i32, i32)| {
+            let unit = |x: f64, y: f64| {
+                let length = (x * x + y * y).sqrt();
+                (x / length, y / length)
+            };
+
+            let (n1x, n1y) = unit(
+                orientation * (p.1 - prev.1) as f64,
+                -orientation * (p.0 - prev.0) as f64,
+            );
+            let (n2x, n2y) = unit(
+                orientation * (next.1 - p.1) as f64,
+                -orientation * (next.0 - p.0) as f64,
+            );
+
+            let (mx, my) = unit(n1x + n2x, n1y + n2y);
+            let denom = mx * n2x + my * n2y;
+
+            // Évite une division instable pour un triangle presque dégénéré.
+            if denom.abs() < 1e-6 {
+                return p;
+            }
+
+            let offset = distance / denom;
+            (
+                (p.0 as f64 + mx * offset).round() as i32,
+                (p.1 as f64 + my * offset).round() as i32,
+            )
+        };
+
+        [
+            offset_vertex(c, a, b),
+            offset_vertex(a, b, c),
+            offset_vertex(b, c, a),
+        ]
     }
 }

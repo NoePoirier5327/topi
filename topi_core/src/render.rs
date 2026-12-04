@@ -103,6 +103,20 @@ impl RenderContext {
         self.render_manager.draw_line(x1, y1, x2, y2, thickness);
     }
 
+    /// Affiche un nouveau triangle sur la fenêtre de jeu courante.
+    ///
+    /// # Arguments
+    /// * `x1` coordonnée en x du premier sommet du triangle.
+    /// * `y1` coordonnée en y du premier sommet du triangle.
+    /// * `x2` coordonnée en x du second sommet du triangle.
+    /// * `y2` coordonnée en y du second sommet du triangle.
+    /// * `x3` coordonnée en x du troisième sommet du triangle.
+    /// * `y3` coordonnée en y du troisième sommet du triangle.
+    #[inline]
+    pub fn draw_triangle(&mut self, x1: i32, y1: i32, x2: i32, y2: i32, x3: i32, y3: i32) {
+        self.render_manager.draw_triangle(x1, y1, x2, y2, x3, y3);
+    }
+
     /// Affiche un texte sur la fenêtre de jeu.
     /// Si aucune police n'est chargée, plante intentionnelement.
     ///
