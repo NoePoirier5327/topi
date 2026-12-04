@@ -193,6 +193,16 @@ function RenderContext:drawCircle(x, y, radius) end
 --- @param thickness integer épaisseur de la nouvelle ligne.
 function RenderContext:drawLine(x1, y1, x2, y2, thickness) end
 
+--- Affiche un triangle quelconque aux sommets donnés par les coordonnées en paramètre.
+---
+--- @param x1 integer coordonnée en x du premier sommet.
+--- @param y1 integer coordonnée en y du premier sommet.
+--- @param x2 integer coordonnée en x du second sommet.
+--- @param y2 integer coordonnée en y du second sommet.
+--- @param x3 integer coordonnée en x du troisième sommet.
+--- @param y3 integer coordonnée en y du troisième sommet.
+function RenderContext:drawTriangle(x1, y1, x2, y2, x3, y3) end
+
 --- Affiche un message texte sur la fenêtre de jeu.
 --- Si aucune police n'est chargée, la fonction lève une erreur.
 --- Utilisez `setFont` pour charger une police avant d'afficher du texte.

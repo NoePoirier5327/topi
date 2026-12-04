@@ -67,6 +67,11 @@ function App:display(renderer)
     300, 150,
     topi.types.Rect.new(64, 0, 32, 32)
   )
+
+  renderer:setDrawColor(topi.types.Color.GREEN)
+  renderer:setStrokeWeight(20)
+  renderer:setStrokeColor(topi.types.Color.BLUE)
+  renderer:drawTriangle(220, 300, 170, 390, 400, 400)
 end
 
 local app = App.new()

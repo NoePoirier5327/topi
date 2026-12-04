@@ -31,6 +31,11 @@ impl<'a> LuaUserData for LuaRenderContext<'a> {
             Ok(())
         });
 
+        methods.add_method_mut("drawTriangle", |_, this, (x1, y1, x2, y2, x3, y3): (i32, i32, i32, i32, i32, i32)| {
+            this.0.draw_triangle(x1, y1, x2, y2, x3, y3);
+            Ok(())
+        });
+
         methods.add_method_mut("drawText", |_, this, (text, x, y): (String, i32, i32)| {
             this.0.draw_text(&text, x, y);
             Ok(())
