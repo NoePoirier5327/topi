@@ -14,11 +14,7 @@ app.__index = app
 --- @param dt number delta time associé à la fenêtre courante en secondes.
 --- @param ctxt AppContext contexte d'exécution de la fenêtre courante, point d'accès vers les entrées.
 function app:update(dt, ctxt)
-  if ctxt.input:isAnyMouseButtonHeld() then
-    self.btnPressed = true
-  elseif ctxt.input:isAnyMouseButtonReleased() then
-    self.btnPressed = false
-  end
+  self.btnPressed = ctxt.input:isAnyMouseButtonHeld()
 end
 
 --- Méthode de mise à jour de l'affichage de l'application courante.
