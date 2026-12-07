@@ -140,7 +140,7 @@ topi.App.new(
 )
 ```
 
-Comme expliqué précédemment, la table `appLogic` doit forcément contenir les fonctions `update` et `display` qui sont respectivement chargées de la mise à jour de la logique de l'application et de l'affichage de l'application.
+Comme expliqué plus haut, la table `appLogic` doit forcément contenir les fonctions `update` et `display` qui sont respectivement chargées de la mise à jour de la logique de l'application et de l'affichage de l'application.
 A noter que ces dernières sont récupérées par le `topi.App` qu'on cherche à créer puis appeler à chaques nouvelles itérations de la boucle de la fenêtre.
 
 ```lua
@@ -157,7 +157,9 @@ end
 ```
 
 Le but de notre hello world est d'avoir une fenêtre qui affiche un écran vert quand l'utilisateur appuis sur le bouton de la souris et un écran rouge sinon.
+
 Pour ce faire, on doit donc accéder aux entrées de la souris sur la fenêtre, cela nous est permit par le paramètre `ctxt` de `update` qui possède un champ `input` qui est un `InputContext`. La méthode qui nous intéresse ici est `isAnyMouseButtonHeld`.
+
 Dernière chose, pour conserver le statut des boutons de la souris entre `update` et `display` (pour plus tard), il faut qu'on le garde dans un champ `btnPressed` dans notre table.
 
 ```lua
