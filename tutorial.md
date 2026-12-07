@@ -172,7 +172,10 @@ function appLogic:update(dt, ctxt)
 end
 ```
 
-Maintenant, il ne reste plus qu'à afficher le rectangle en fonction de l'état de `btnPressed`. Pour cela, on va utiliser le paramètre `renderer` de `display` qui est un `RenderContext`. Ce dernier est une interface vers le contexte d'affichage de la fenêtre de l'application, pour charger une couleur dans ce dernier, il faut utiliser sa méthode `setDrawColor` et pour afficher un rectangle, `drawRect`.
+Maintenant, il ne reste plus qu'à afficher le rectangle en fonction de l'état de `btnPressed`. Pour cela, on va utiliser le paramètre `renderer` de `display` qui est un `RenderContext`. 
+
+Ce dernier est une interface vers le contexte d'affichage de la fenêtre de l'application, pour charger une couleur dans ce dernier, il faut utiliser sa méthode `setDrawColor` et pour afficher un rectangle, `drawRect`.
+
 A noter que, sauf nouvel appel sur `setDrawColor`, la couleur chargée avec `setDrawColor` est celle utilisée pour afficher le rectangle.
 
 ```lua
