@@ -197,7 +197,7 @@ local WINDOW_WIDTH = 600
 local WINDOW_HEIGHT = 600
 
 local appLogic = { btnPressed = false }
-app.__index = app
+appLogic.__index = appLogic
 
 --- Méthode de mise à jour de la logique de l'application courante.
 --- @param dt number delta time associé à la fenêtre courante en secondes.
