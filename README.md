@@ -30,6 +30,7 @@ mv target/release/libtopi_lua.so topi.so
 De plus, pour bénéficier de l'intellisense de lua-language-server, vous pouver utiliser le fichier de déclaration des types de topi pour lua dans `topi_lua/stubs/topi.lua`.
 
 ## Comment l'utiliser ?
+Vous pouvez lire le tutoriel sur comment écrire le programme hello world [ici](https://github.com/NoePoirier5327/topi/blob/main/tutorial.md) ou lire les documentations de l'api pour le langage que vous voulez utiliser (`cargo doc` pour rust et `topi_lua/stubs/topi.lua` pour lua).
 
 ## Ce qui pourrait arriver dans le futur ?
 Bien que la version actuelle de topi me convienne, il est encore en développement, ainsi, les fonctionnalitées suivantes risques d'arriver dans ses prochaines mises-à-jour:
@@ -37,3 +38,5 @@ Bien que la version actuelle de topi me convienne, il est encore en développeme
 * Structures pour la manipulation de tilemap vue du dessus et vue isométrique avec des tuiles texturées ou non.
 * Structures pour la manipulation d'environnements en raycasting.
 * Manipulation des fichiers audio.
+* Manipulation des mannettes.
+* Manipulation de la roue de la souris.
