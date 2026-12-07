@@ -87,7 +87,7 @@ const WINDOW_HEIGHT: u32 = 600;
 
 fn main() {
     topi::App::new(                     // On construit une nouvelle fenêtre pour l'application.
-        "Example - Hello World!",       // Titre de la nouvelle fenêtre.
+        "Hello World!",                 // Titre de la nouvelle fenêtre.
         WINDOW_WIDTH, WINDOW_HEIGHT,    // Dimensions de la nouvelle fenêtre.
         App { btn_pressed: false }      // Instance sur la logique de l'application qu'on veut créer.
     ).run();                            // On lance l'application.
@@ -130,3 +130,101 @@ impl topi::AppLogic for App {
 ```
 
 ## Lua
+En lua, pour ouvrir une fenêtre avec topi, il faut utiliser la fonction `new` de la table `topi.App`. Cette dernière prend en paramètre, le nom de la nouvelle fenêtre, ses dimensions et une table contenant obligatoirement les fonctions `update` et `display`.
+
+```lua
+topi.App.new(
+  "Hello World!",
+  WINDOW_WIDTH, WINDOW_HEIGHT,
+  appLogic
+)
+```
+
+Comme expliqué précédemment, la table `appLogic` doit forcément contenir les fonctions `update` et `display` qui sont respectivement chargées de la mise à jour de la logique de l'application et de l'affichage de l'application.
+A noter que ces dernières sont récupérées par le `topi.App` qu'on cherche à créer puis appeler à chaques nouvelles itérations de la boucle de la fenêtre.
+
+```lua
+local appLogic = {}
+appLogic.__index = appLogic
+
+--- Fonction de mise à jour de la logique de l'application courante.
+function appLogic:update(dt, ctxt)
+end
+
+--- Fonction d'affichage de l'application.
+function appLogic:display(renderer)
+end
+```
+
+Le but de notre hello world est d'avoir une fenêtre qui affiche un écran vert quand l'utilisateur appuis sur le bouton de la souris et un écran rouge sinon.
+Pour ce faire, on doit donc accéder aux entrées de la souris sur la fenêtre, cela nous est permit par le paramètre `ctxt` de `update` qui possède un champ `input` qui est un `InputContext`. La méthode qui nous intéresse ici est `isAnyMouseButtonHeld`.
+Dernière chose, pour conserver le statut des boutons de la souris entre `update` et `display` (pour plus tard), il faut qu'on le garde dans un champ `btnPressed` dans notre table.
+
+```lua
+local appLogic = { btnPressed = false }
+appLogic.__index = appLogic
+
+function appLogic:update(dt, ctxt)
+  -- on stocke le résultat de isAnyMouseButtonHeld dans le champ btnPessed de l'application courante.
+  self.btnPressed = ctxt.input:isAnyMouseButtonHeld()
+end
+```
+
+Maintenant, il ne reste plus qu'à afficher le rectangle en fonction de l'état de `btnPressed`. Pour cela, on va utiliser le paramètre `renderer` de `display` qui est un `RenderContext`. Ce dernier est une interface vers le contexte d'affichage de la fenêtre de l'application, pour charger une couleur dans ce dernier, il faut utiliser sa méthode `setDrawColor` et pour afficher un rectangle, `drawRect`.
+A noter que, sauf nouvel appel sur `setDrawColor`, la couleur chargée avec `setDrawColor` est celle utilisée pour afficher le rectangle.
+
+```lua
+function appLogic:display(renderer)
+  -- Si le bouton de la souris est appuyé, alors on charge la couleur verte, sinon,
+  -- on charge la couleur rouge.
+  if self.btnPressed then
+    renderer:setDrawColor(topi.types.Color.GREEN)
+  else
+    renderer:setDrawColor(topi.types.Color.RED)
+  end
+
+  -- Puis, on affiche le rectangle prenant la taille de la fenêtre.
+  renderer:drawRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT)
+end
+```
+Enfin, on donne à `topi.App.new` notre table `appLogic` et appel sa méthode `run` pour lancer l'application.
+
+```lua
+local topi = require("topi")
+
+--- Dimensions 
+local WINDOW_WIDTH = 600
+local WINDOW_HEIGHT = 600
+
+local appLogic = { btnPressed = false }
+app.__index = app
+
+--- Méthode de mise à jour de la logique de l'application courante.
+--- @param dt number delta time associé à la fenêtre courante en secondes.
+--- @param ctxt AppContext contexte d'exécution de la fenêtre courante, point d'accès vers les entrées.
+function appLogic:update(dt, ctxt)
+  self.btnPressed = ctxt.input:isAnyMouseButtonHeld()
+end
+
+--- Méthode de mise à jour de l'affichage de l'application courante.
+--- @param renderer RenderContext interface sur le contexte d'affichage de la fenêtre courante.
+function appLogic:display(renderer)
+  -- On défini la couleur de la fenêtre en fonction du bouton appuyé
+  -- sur la souris.
+  if self.btnPressed then
+    renderer:setDrawColor(topi.types.Color.GREEN)
+  else
+    renderer:setDrawColor(topi.types.Color.RED)
+  end
+
+  -- On affiche un rectangle faisant la taille de fenêtre.
+  renderer:drawRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT)
+end
+
+-- On appel une nouvelle fenêtre sur l'instance de l'application décrite plus haut et on la lance.
+topi.App.new(
+  "Hello World!",     -- Titre de la nouvelle fenêtre.
+  WINDOW_WIDTH, WINDOW_HEIGHT,  -- Dimensions de la nouvelle fenêtre.
+  appLogic                      -- Instance de l'application à associer à la nouvelle fenêtre.
+):run()                         -- On lance l'application.
+```
