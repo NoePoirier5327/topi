@@ -228,7 +228,7 @@ end
 
 -- On appel une nouvelle fenêtre sur l'instance de l'application décrite plus haut et on la lance.
 topi.App.new(
-  "Hello World!",     -- Titre de la nouvelle fenêtre.
+  "Hello World!",               -- Titre de la nouvelle fenêtre.
   WINDOW_WIDTH, WINDOW_HEIGHT,  -- Dimensions de la nouvelle fenêtre.
   appLogic                      -- Instance de l'application à associer à la nouvelle fenêtre.
 ):run()                         -- On lance l'application.
