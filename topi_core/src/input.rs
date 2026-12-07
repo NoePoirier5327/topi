@@ -148,6 +148,12 @@ impl InputManager {
         self.is_left_mouse_button_clicked() || self.is_right_mouse_button_clicked()
     }
 
+    /// Vérifie si un bouton quelconque de la souris est relâché ou non.
+    #[inline]
+    pub fn is_any_mouse_button_released(&self) -> bool {
+        self.is_left_mouse_button_released() || self.is_right_mouse_button_released()
+    }
+
     /// Vérifie si le bouton gauche de la souris est cliqué.
     #[inline]
     pub fn is_left_mouse_button_clicked(&self) -> bool {

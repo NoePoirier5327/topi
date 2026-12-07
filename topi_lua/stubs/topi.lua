@@ -323,6 +323,10 @@ function InputContext:isLeftMouseButtonReleased() end
 --- @return boolean true elle l'a été, false sinon.
 function InputContext:isRightMouseButtonReleased() end
 
+--- Vérifie si les boutons de la souris qui était maintenus ont été relâchés.
+--- @return boolean true un ou les deux boutons ont été relâché, false sinon.
+function InputContext:isAnyMouseButtonReleased() end
+
 
 --- @class AppContext contexte d'exécution derrière une instance de `App`, permet notemment de manipuler les entrées claviers.
 --- @field input InputContext contexte de manipulation des entrées sur la fenêtre de jeu (clavier, souris, mannette etc...).

@@ -71,5 +71,9 @@ impl LuaUserData for LuaInputContext {
         methods.add_method("isRightMouseButtonReleased", |_, this, _: ()| {
             Ok(this.0.borrow().is_right_mouse_button_released())
         });
+
+        methods.add_method("isAnyMouseButtonReleased", |_, this, _: ()| {
+            Ok(this.0.borrow().is_any_mouse_button_released())
+        });
     }
 }
